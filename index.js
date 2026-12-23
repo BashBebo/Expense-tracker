@@ -27,6 +27,8 @@ let ExpenseArray = []
 let SearchValue
 let matches
 
+let highest
+
 SearchBtn.addEventListener("click", function(){
     SearchValue = SearchInp.value.trim()
     console.log(SearchValue)
@@ -55,6 +57,8 @@ ExpenseBtn.addEventListener("click", function(){
         console.log(ExpenseArray)
 
         DExpense(ExpesneObj.Name, ExpesneObj.Number)
+
+        console.log(`Highest ${CheckHighest()}`)
         
         
 
@@ -109,4 +113,16 @@ function CalcCategory(){
 
 function FindCategory(x){
     return x.Category == SearchValue
+}
+
+function CheckHighest(){
+    highest = ExpenseArray[0].Number
+    for(let i=0; i<ExpenseArray.length; i++){
+        if (highest < ExpenseArray[i].Number){
+            highest = ExpenseArray[i].Number
+
+        } else {
+        }
+
+    } return highest
 }
