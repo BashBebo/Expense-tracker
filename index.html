@@ -11,7 +11,18 @@
         <input type="text" placeholder="expenseName" id="expenseName">
         <input type="number" placeholder="expenseNumber" id="expenseNumber">
         <button id="ExpenseBtn">Add</button>
+            <select id="category" name="category">
+             <option value="Food">Food</option>
+             <option value="Electronics">Electronics</option>
+             <option value="Other">Other</option>
+          </select>
+          <input type="text" placeholder="Search" id="Searchinp">
+        <button id="searchbtn">Search</button>
         <p id="displayexpenses"></p>
+        <ul id="unordered">
+            <li id="listp" style="visibility: hidden;">
+            </li>
+        </ul>
     </main>
     <script src="index.js"></script>
 </body>
@@ -19,12 +30,3 @@
 
 
 
-
-
-
-
-<!--           <select id="category" name="category">
-             <option value="Food">Food</option>
-             <option value="Electronics">Electronics</option>
-             <option value="Other">Other</option>
-          </select>.    -->

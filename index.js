@@ -1,8 +1,15 @@
 let ExpenseName = document.getElementById("expenseName");
 let ExpenseNumber = document.getElementById("expenseNumber");
 let ExpenseBtn = document.getElementById("ExpenseBtn");
-let DisplayExpenses = document.getElementById("displayexpenses")
+let DisplayExpenses = document.getElementById("displayexpenses");
+let Unorder = document.getElementById("unordered");
+let ListP = document.getElementById("listp");
+let category = document.getElementById("category");
 
+let SearchInp = document.getElementById("Searchinp");
+let SearchBtn = document.getElementById("searchbtn");
+
+SearchInp.value = ""
 ExpenseName.value = ""
 ExpenseNumber.value = ""
 
@@ -10,10 +17,24 @@ let ExpenseNamevalue
 let ExpenseNumbervalue
 
 let totalv
+let CategoryValue 
+let totalcat
 
-
+let ListsElement
+let CheckboxElement
 
 let ExpenseArray = []
+
+let SearchValue
+let matches
+
+SearchBtn.addEventListener("click", function(){
+    SearchValue = SearchInp.value.trim()
+    console.log(SearchValue)
+    CalcCategory()
+    matches = ExpenseArray.filter(FindCategory)
+    console.log(matches)
+})
 
 ExpenseBtn.addEventListener("click", function(){
     let ExpesneObj = {}
@@ -21,11 +42,13 @@ ExpenseBtn.addEventListener("click", function(){
         ExpenseNamevalue = ExpenseName.value.trim()
         ExpenseNumbervalue = Number(ExpenseNumber.value.trim())
 
-        console.log(ExpenseNamevalue)
-        console.log(ExpenseNumbervalue)
+        CategoryValue = category.value
+        console.log(CategoryValue)
+
 
         ExpesneObj.Name = ExpenseNamevalue
         ExpesneObj.Number = ExpenseNumbervalue
+        ExpesneObj.Category  = CategoryValue
 
         ExpenseArray.push(ExpesneObj)
 
@@ -33,7 +56,7 @@ ExpenseBtn.addEventListener("click", function(){
         console.log(ExpenseArray)
 
         DExpense(ExpesneObj.Name, ExpesneObj.Number)
-
+        
 
       console.log(AddExpenses())
 
@@ -45,14 +68,44 @@ ExpenseBtn.addEventListener("click", function(){
 });
 
 function DExpense(x, y){
-    DisplayExpenses.textContent += (`|Expense-Name: ${x} `)
-    DisplayExpenses.textContent += (`|Expense-Price: ${y} |`)
+    CheckboxElement = document.createElement("input")
+    CheckboxElement.type = "checkbox"
+    ListsElement = document.createElement("li")
 
+    CheckboxElement.addEventListener("click", function(){
+        if (CheckboxElement.checked){
+            CheckboxElement.remove()
+            ListsElement.remove()
+        } else {
+        }
+    })
+
+
+    ListsElement.textContent += (`Expense-Name: ${x} `)
+    ListsElement.textContent += (`Expense-Price: ${y} `)
+    ListsElement.textContent += (CategoryValue)
+    
+    ListsElement.appendChild(CheckboxElement)
+    Unorder.appendChild(ListsElement)
 }
 
 function AddExpenses(){
     totalv = 0
     for(let i=0; i < ExpenseArray.length; i++){
        totalv += ExpenseArray[i].Number 
-    }return totalv
+    } return totalv
+}
+
+function CalcCategory(){
+    totalcat = 0
+    for(let i=0; i < ExpenseArray.length; i++){
+        if(ExpenseArray[i].Category == SearchValue){
+           totalcat += ExpenseArray[i].Number 
+           console.log(totalcat)
+        }
+    } return totalcat
+}
+
+function FindCategory(x){
+    return x.Category == SearchValue
 }
