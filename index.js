@@ -76,6 +76,7 @@ function DExpense(x, y){
         if (CheckboxElement.checked){
             CheckboxElement.remove()
             ListsElement.remove()
+            console.log(ExpenseArray)
         } else {
         }
     })
@@ -101,7 +102,7 @@ function CalcCategory(){
     for(let i=0; i < ExpenseArray.length; i++){
         if(ExpenseArray[i].Category == SearchValue){
            totalcat += ExpenseArray[i].Number 
-           console.log(totalcat)
+           DisplayExpenses.textContent += totalcat
         }
     } return totalcat
 }
