@@ -20,8 +20,7 @@ let totalv
 let CategoryValue 
 let totalcat
 
-let ListsElement
-let CheckboxElement
+
 
 let ExpenseArray = []
 
@@ -57,6 +56,7 @@ ExpenseBtn.addEventListener("click", function(){
 
         DExpense(ExpesneObj.Name, ExpesneObj.Number)
         
+        
 
       console.log(AddExpenses())
 
@@ -68,11 +68,11 @@ ExpenseBtn.addEventListener("click", function(){
 });
 
 function DExpense(x, y){
-    CheckboxElement = document.createElement("input")
+   const CheckboxElement = document.createElement("input")
     CheckboxElement.type = "checkbox"
-    ListsElement = document.createElement("li")
+    const ListsElement = document.createElement("li")
 
-    CheckboxElement.addEventListener("click", function(){
+     CheckboxElement.addEventListener("click", function(){
         if (CheckboxElement.checked){
             CheckboxElement.remove()
             ListsElement.remove()
